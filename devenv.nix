@@ -2,6 +2,8 @@
 
 let
   isBuilding = config.container.isBuilding;
+  node = inputs.node-nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.nodejs-slim_26;
+  nodeVersion = lib.removeSuffix "\n" (builtins.readFile ./.node-version);
 in 
 {
   processes.client.exec = "pnpm dev --host";
@@ -17,6 +19,7 @@ in
   languages.typescript.enable = !isBuilding;
   languages.javascript = {
     enable = true;
+    package = assert node.version == nodeVersion; node;
     # Corepack's downloaded native pnpm binary cannot run directly on NixOS.
     pnpm.enable = true;
     pnpm.package = pkgs.callPackage ./pnpm.nix {};

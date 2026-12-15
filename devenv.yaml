@@ -6,6 +6,8 @@ inputs:
         follows: nixpkgs
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
+  node-nixpkgs:
+    url: github:NixOS/nixpkgs/nixos-26.11
   nix2container:
     url: github:nlewo/nix2container
     inputs:
